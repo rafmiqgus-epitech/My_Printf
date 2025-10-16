@@ -1,10 +1,3 @@
-/*
-** EPITECH PROJECT, 2025
-** test_width.c
-** File description:
-** Tests for printf field width specifiers
-*/
-
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
 
@@ -16,7 +9,6 @@ void redirect_all_std(void)
     cr_redirect_stderr();
 }
 
-// Tests for explicit width with integers
 Test(width, test_width_int_right_align, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -57,7 +49,6 @@ Test(width, test_width_negative_int, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for width with strings
 Test(width, test_width_string, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -88,7 +79,6 @@ Test(width, test_width_string_smaller, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for width with characters
 Test(width, test_width_char, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -109,7 +99,6 @@ Test(width, test_width_char_exact, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for width with hex
 Test(width, test_width_hex_lower, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -130,7 +119,6 @@ Test(width, test_width_hex_upper, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for width with octal
 Test(width, test_width_octal, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -141,7 +129,6 @@ Test(width, test_width_octal, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for width with unsigned
 Test(width, test_width_unsigned, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -152,7 +139,6 @@ Test(width, test_width_unsigned, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for width with pointer
 Test(width, test_width_pointer, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -163,7 +149,6 @@ Test(width, test_width_pointer, .init = redirect_all_std)
     cr_assert_stdout_eq_str("");
 }
 
-// Tests for * (dynamic width from argument)
 Test(width, test_asterisk_width_int, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -198,7 +183,6 @@ Test(width, test_asterisk_width_negative, .init = redirect_all_std)
 {
     int ret1, ret2;
 
-    // Negative width acts like '-' flag
     ret1 = my_printf("%*d|\n", -10, 42);
     ret2 = printf("%*d|\n", -10, 42);
     cr_assert_stdout_eq_str("42        |\n42        |\n");
@@ -215,7 +199,6 @@ Test(width, test_asterisk_width_char, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for width with left-justify flag
 Test(width, test_width_left_justify_int, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -236,7 +219,6 @@ Test(width, test_width_left_justify_string, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for width with zero padding
 Test(width, test_width_zero_padding, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -257,7 +239,6 @@ Test(width, test_width_zero_padding_negative, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for width with plus flag
 Test(width, test_width_plus_flag, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -278,7 +259,6 @@ Test(width, test_width_space_flag, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for width with hash flag
 Test(width, test_width_hash_hex, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -299,7 +279,6 @@ Test(width, test_width_hash_octal, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for large widths
 Test(width, test_large_width, .init = redirect_all_std)
 {
     int ret1, ret2;

@@ -1,10 +1,3 @@
-/*
-** EPITECH PROJECT, 2025
-** test_flags.c
-** File description:
-** Tests for printf flags: -, +, space, #, 0
-*/
-
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
 
@@ -16,7 +9,6 @@ void redirect_all_std(void)
     cr_redirect_stderr();
 }
 
-// Tests for '-' flag (left-justify)
 Test(flags, test_minus_flag_with_int, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -47,7 +39,6 @@ Test(flags, test_minus_flag_with_char, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for '+' flag (always show sign)
 Test(flags, test_plus_flag_positive, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -88,7 +79,6 @@ Test(flags, test_plus_flag_with_i, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for ' ' (space) flag
 Test(flags, test_space_flag_positive, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -119,7 +109,6 @@ Test(flags, test_space_flag_zero, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for '#' flag (alternate form)
 Test(flags, test_hash_flag_octal, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -170,7 +159,6 @@ Test(flags, test_hash_flag_hex_zero, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for '0' flag (zero padding)
 Test(flags, test_zero_flag_int, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -201,7 +189,6 @@ Test(flags, test_zero_flag_hex, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for combined flags
 Test(flags, test_plus_zero_flags, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -216,7 +203,6 @@ Test(flags, test_minus_zero_flags, .init = redirect_all_std)
 {
     int ret1, ret2;
 
-    // '-' flag overrides '0' flag
     ret1 = my_printf("%-010d|\n", 42);
     ret2 = printf("%-010d|\n", 42);
     cr_assert_stdout_eq_str("42        |\n42        |\n");
@@ -237,7 +223,6 @@ Test(flags, test_space_plus_flags, .init = redirect_all_std)
 {
     int ret1, ret2;
 
-    // '+' flag overrides ' ' flag
     ret1 = my_printf("% +d\n", 42);
     ret2 = printf("% +d\n", 42);
     cr_assert_stdout_eq_str("+42\n+42\n");
@@ -251,7 +236,6 @@ Test(flags, test_all_flags_combined, .init = redirect_all_std)
     ret1 = my_printf("%#-+10x|\n", 255);
     ret2 = printf("%#-+10x|\n", 255);
     cr_assert_stdout_eq_str("");
-    // This tests multiple flags together
 }
 
 Test(flags, test_hash_with_precision, .init = redirect_all_std)
@@ -267,7 +251,6 @@ Test(flags, test_zero_with_precision, .init = redirect_all_std)
 {
     int ret1, ret2;
 
-    // precision overrides '0' flag for integers
     ret1 = my_printf("%010.5d\n", 42);
     ret2 = printf("%010.5d\n", 42);
     cr_assert_stdout_eq_str("     00042\n     00042\n");

@@ -1,16 +1,8 @@
-/*
-** EPITECH PROJECT, 2025
-** test_basic_conversions.c
-** File description:
-** Tests for basic conversion specifiers in my_printf
-*/
-
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
 
 int my_printf(const char *format, ...);
 
-// Helper to redirect stdout
 void redirect_all_std(void)
 {
     cr_redirect_stdout();
@@ -156,8 +148,6 @@ Test(basic_conversions, test_percent_p, .init = redirect_all_std)
     ret1 = my_printf("pointer: %p\n", ptr);
     ret2 = printf("pointer: %p\n", ptr);
     cr_assert_stdout_eq_str("");
-    // Note: We can't directly compare pointer output as it's system-dependent
-    // But we should check that both produce the same format
 }
 
 Test(basic_conversions, test_percent_p_null, .init = redirect_all_std)

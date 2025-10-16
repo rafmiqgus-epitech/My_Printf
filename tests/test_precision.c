@@ -1,10 +1,3 @@
-/*
-** EPITECH PROJECT, 2025
-** test_precision.c
-** File description:
-** Tests for printf precision specifiers
-*/
-
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
 
