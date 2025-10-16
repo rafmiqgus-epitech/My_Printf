@@ -12,9 +12,18 @@
     #include <unistd.h>
     #include <stdlib.h>
     #include <stdio.h>
+    #include <stdbool.h>
+
+typedef struct flags {
+    bool hash;
+    bool zero;
+    bool minus;
+    bool plus;
+    bool space;
+} flags_t;
 
 typedef struct spec {
-    char *flags;
+    flags_t flags;
     int width;
     int precision;
     char length;
