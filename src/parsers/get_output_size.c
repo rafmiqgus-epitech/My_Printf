@@ -8,19 +8,6 @@
 #include "../../include/my_printf.h"
 #include "../../include/my.h"
 
-static spec_t spec_parser(const char *format)
-{
-    spec_t spec = {NULL, 0, 0, NULL, NULL};
-
-    format = get_flags(format, &spec);
-    format = get_width(format, &spec);
-    format = get_precision(format, &spec);
-    format = get_length(format, &spec);
-    spec = get_specifier(format, &spec);
-
-    return spec;
-}
-
 size_t get_output_size(const char *format, va_list args)
 {
     size_t size = 0;
