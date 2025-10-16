@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** spec_parser.c
 ** File description:
-** flag, width, precision, length and specifier parers.
+** flags parser function
 */
 
 #include "../../include/my_printf.h"
