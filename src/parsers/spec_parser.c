@@ -15,6 +15,6 @@ static spec_t spec_parser(const char *format)
     format = get_width(format, &spec);
     format = get_precision(format, &spec);
     format = get_length(format, &spec);
-    spec = get_specifier(format, &spec);
+    get_specifier(format, &spec);
     return spec;
 }
