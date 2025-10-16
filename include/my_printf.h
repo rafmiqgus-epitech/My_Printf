@@ -36,5 +36,9 @@ struct spec_metrics {
 };
 
 int my_printf(const char *format, ...);
+size_t get_output_size(const char *format, va_list args);
+spec_t spec_parser(const char *format);
+const char *get_flags(const char *format, spec_t *spec);
+const char *get_width(const char *format, spec_t *spec);
 
 #endif /* MY_PRINTF_H_ */

@@ -7,7 +7,7 @@
 
 #include "../../include/my_printf.h"
 
-static spec_t spec_parser(const char *format)
+spec_t spec_parser(const char *format)
 {
     spec_t spec = {NULL, 0, 0, NULL, NULL};
 

@@ -8,7 +8,7 @@
 #include "../../include/my_printf.h"
 #include <stddef.h>
 
-size_t get_width(const char *format, spec_t *spec)
+const char *get_width(const char *format, spec_t *spec)
 {
     size_t size = 0;
     size_t i;
