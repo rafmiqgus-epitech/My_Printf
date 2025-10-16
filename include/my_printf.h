@@ -13,13 +13,13 @@
     #include <stdlib.h>
     #include <stdio.h>
 
-typedef struct fmt {
+typedef struct spec {
     char *flags;
     int width;
     int precision;
     char length;
     char specifier;
-} fmt_t;
+} spec_t;
 
 struct spec_metrics {
     size_t content_size;
