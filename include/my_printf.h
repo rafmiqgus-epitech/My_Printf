@@ -1,11 +1,11 @@
 /*
 ** EPITECH PROJECT, 2025
-** my_printf
+** my_printf.h
 ** File description:
-** header file for my_printf functions
+** Header file for my_printf function
 */
 
-#ifndef MY_PRINTF_H
+#ifndef MY_PRINTF_H_
     #define MY_PRINTF_H_
 
     #include <stdarg.h>
@@ -13,13 +13,18 @@
     #include <stdlib.h>
     #include <stdio.h>
 
-typedef fmt {
-    char flags[5];
+typedef struct fmt {
+    char *flags;
     int width;
     int precision;
-    char length[3];
+    char length;
     char specifier;
 } fmt_t;
+
+struct spec_metrics {
+    size_t content_size;
+    size_t spec_size;
+};
 
 int my_printf(const char *format, ...);
 
