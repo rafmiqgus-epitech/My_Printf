@@ -78,7 +78,6 @@ char my_charupcase(char c);
 char my_charlowcase(char c);
 void *my_realloc(char *ptr, size_t new_size);
 char *my_itoa(int nb);
-int mini_printf(const char *format, ...);
 size_t my_intlen(int nb);
 
 #endif
