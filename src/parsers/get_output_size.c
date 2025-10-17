@@ -23,7 +23,7 @@ size_t get_output_size(const char *format, va_list args)
             size++;
             continue;
         } 
-        format_tmp = my_strcpy(&format[i]);
+        format_tmp = my_strdup(&format[i]);
         spec = spec_parser(&format_tmp[i]);
         spec_sizes.content_size = get_content_size(spec, args);
         spec_sizes.spec_size = get_spec_size(spec);
