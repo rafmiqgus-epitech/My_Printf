@@ -21,9 +21,9 @@ static bool is_specifier(char c)
 
 const char *get_specifier(const char *format, spec_t *spec)
 {
-    if (!is_specifier(*format))
-        return NULL;
-
-    spec->specifier = *format;
-    return format + 1;
+    if (is_specifier(*format)) {
+        spec->specifier = *format;
+        return format + 1;
+    }
+    return NULL;
 }

@@ -15,7 +15,7 @@ static bool is_flag(char c)
 
 const char *get_flags(const char *format, spec_t *spec)
 {
-    flags_t flags;
+    flags_t flags = {false, false, false, false, false};
     size_t i;
 
     for (i = 0; is_flag(format[i]) && format[i]; i++) {
