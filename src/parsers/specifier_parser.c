@@ -19,7 +19,7 @@ static bool is_specifier(char c)
     return false;
 }
 
-const char *specifier_parser(const char *format, spec_t *spec)
+const char *get_specifier(const char *format, spec_t *spec)
 {
     if (!is_specifier(*format))
         return NULL;
