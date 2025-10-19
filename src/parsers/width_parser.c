@@ -32,9 +32,10 @@ const char *get_width(const char *format, spec_t *spec, va_list args)
     size_t i;
 
     for (i = 0; ((format[i] >= '0' && format[i] <= '9') || format[i] == '*')
-            && format[i]; i++) {
+        && format[i]; i++) {
         if (format[i] == '*') {
-            spec->width = star_handler(spec, args);
+            size = star_handler(spec, args);
+            i++;
             break;
         }
         size = size * 10 + (format[i] - 48);
