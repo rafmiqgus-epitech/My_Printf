@@ -6,14 +6,37 @@
 */
 
 #include "../../include/my_printf.h"
+#include "../../include/my_macro_abs.h"
 #include <stddef.h>
+#include <stdbool.h>
 
-const char *get_width(const char *format, spec_t *spec)
+static size_t star_handler(spec_t *spec, va_list args)
+{
+    int width_arg = va_arg(args, int);
+
+    if (width_arg < 0) {
+        if (spec->flags.minus) {
+            return ABS(width_arg);
+        } else {
+            spec->flags.minus = true;
+            return ABS(width_arg);
+        }
+    } else {
+        return width_arg;
+    }
+}
+
+const char *get_width(const char *format, spec_t *spec, va_list args)
 {
     size_t size = 0;
     size_t i;
 
-    for (i = 0; format[i] >= '0' && format[i] <= '9' && format[i]; i++) {
+    for (i = 0; ((format[i] >= '0' && format[i] <= '9') || format[i] == '*')
+            && format[i]; i++) {
+        if (format[i] == '*') {
+            spec->width = star_handler(spec, args);
+            break;
+        }
         size = size * 10 + (format[i] - 48);
     }
     spec->width = size;
