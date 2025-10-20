@@ -79,5 +79,6 @@ char my_charlowcase(char c);
 void *my_realloc(char *ptr, size_t new_size);
 char *my_itoa(int nb);
 size_t my_intlen(int nb);
+char *my_int_to_base(unsigned long long nbr, char const *base);
 
 #endif
