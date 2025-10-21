@@ -14,22 +14,34 @@ static bool is_length(char c)
         c == 'j' || c == 'z' || c == 't');
 }
 
+static const char *set_length_two(const char *format,
+    spec_t *spec, char x, char y)
+{
+    spec->length[0] = x;
+    spec->length[1] = y;
+    spec->length[2] = '\0';
+    return &format[2];
+}
+
+static const char *set_length_one(const char *format, spec_t *spec, char x)
+{
+    spec->length[0] = x;
+    spec->length[1] = '\0';
+    spec->length[2] = '\0';
+    return &format[1];
+}
+
 const char *get_length(const char *format, spec_t *spec)
 {
-    if (is_length(format[0])) {
-        if (format[0] == 'h' && format[1] == 'h') {
-            spec->length[0] = 'h';
-            spec->length[1] = 'h';
-            return &format[2];
-        }
-        if (format[0] == 'l' && format[1] == 'l') {
-            spec->length[0] = 'l';
-            spec->length[1] = 'l';
-            return &format[2];
-        }
-        spec->length[0] = format[0];
-        return &format[1];
+    if (!is_length(format[0])) {
+        spec->length[0] = '\0';
+        spec->length[1] = '\0';
+        spec->length[2] = '\0';
+        return format;
     }
-    spec->length[0] = '\0';
-    return format;
+    if (format[0] == 'h' && format[1] == 'h')
+        return set_length_two(format, spec, 'h', 'h');
+    if (format[0] == 'l' && format[1] == 'l')
+        return set_length_two(format, spec, 'l', 'l');
+    return set_length_one(format, spec, format[0]);
 }
