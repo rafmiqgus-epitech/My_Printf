@@ -1,5 +1,6 @@
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
+#include "../include/my_printf.h"
 
 int my_printf(const char *format, ...);
 
@@ -9,7 +10,6 @@ void redirect_all_std(void)
     cr_redirect_stderr();
 }
 
-// Tests for precision with integers
 Test(precision, test_precision_int_basic, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -70,7 +70,6 @@ Test(precision, test_precision_int_negative, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for precision with unsigned
 Test(precision, test_precision_unsigned, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -81,7 +80,6 @@ Test(precision, test_precision_unsigned, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for precision with hex
 Test(precision, test_precision_hex_lower, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -112,7 +110,6 @@ Test(precision, test_precision_hex_zero, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for precision with octal
 Test(precision, test_precision_octal, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -133,7 +130,6 @@ Test(precision, test_precision_octal_zero, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for precision with strings
 Test(precision, test_precision_string_truncate, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -184,7 +180,6 @@ Test(precision, test_precision_string_empty, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for * (dynamic precision from argument)
 Test(precision, test_asterisk_precision_int, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -209,7 +204,6 @@ Test(precision, test_asterisk_precision_negative, .init = redirect_all_std)
 {
     int ret1, ret2;
 
-    // Negative precision is ignored
     ret1 = my_printf("%.*d\n", -5, 42);
     ret2 = printf("%.*d\n", -5, 42);
     cr_assert_stdout_eq_str("42\n42\n");
@@ -226,7 +220,6 @@ Test(precision, test_asterisk_precision_zero, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for precision with width
 Test(precision, test_width_precision_int, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -267,7 +260,6 @@ Test(precision, test_width_precision_left_justify_string, .init = redirect_all_s
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for precision with plus flag
 Test(precision, test_precision_plus_flag, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -288,7 +280,6 @@ Test(precision, test_precision_space_flag, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for precision with hash flag
 Test(precision, test_precision_hash_hex, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -309,7 +300,6 @@ Test(precision, test_precision_hash_octal, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for precision overriding zero flag
 Test(precision, test_precision_overrides_zero_flag, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -320,7 +310,6 @@ Test(precision, test_precision_overrides_zero_flag, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for both width and precision as asterisks
 Test(precision, test_asterisk_width_and_precision, .init = redirect_all_std)
 {
     int ret1, ret2;
