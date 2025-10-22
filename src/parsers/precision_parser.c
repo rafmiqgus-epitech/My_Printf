@@ -11,16 +11,16 @@
 const char *get_precision(const char *format, spec_t *spec, va_list args)
 {
     int precision = 0;
-    int p = va_arg(args, int);
     size_t i;
 
     if (!format || format[0] != '.')
         return format;
     if (format[1] == '*') {
-        if (p < 0) {
+        precision = va_arg(args, int);
+        if (precision < 0) {
             spec->precision = -1;
         } else {
-            spec->precision = p;
+            spec->precision = precision;
         }
         return &format[2];
     }

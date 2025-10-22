@@ -25,5 +25,6 @@ const char *get_specifier(const char *format, spec_t *spec)
         spec->specifier = *format;
         return format + 1;
     }
-    return NULL;
+    spec->specifier = '\0';
+    return format;
 }
