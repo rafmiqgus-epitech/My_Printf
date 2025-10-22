@@ -46,6 +46,8 @@ const char *get_width(const char *format, spec_t *spec, va_list args);
 const char *get_precision(const char *format, spec_t *spec, va_list args);
 const char *get_length(const char *format, spec_t *spec);
 const char *get_specifier(const char *format, spec_t *spec);
+void get_specifier(const char *format, spec_t *spec);
 size_t get_spec_size(spec_t spec);
+char *get_specifier_content(spec_t spec, va_list args, size_t size);
 
 #endif /* MY_PRINTF_H_ */
