@@ -9,11 +9,12 @@
 #include <unistd.h>
 #include "../include/my_printf.h"
 
-static void free_all(char *output, va_list args, va_list args_tmp)
+static int free_all(char *output, va_list args, va_list args_tmp)
 {
     va_end(args);
     va_end(args_tmp);
     free(output);
+    return -1;
 }
 
 int my_printf(const char *format, ...)
@@ -26,11 +27,11 @@ int my_printf(const char *format, ...)
     va_start(args, format);
     va_start(args_tmp, format);
     output_size = get_output_size(format, args_tmp);
+    if (output_size == 0)
+        return free_all(NULL, args, args_tmp);
     output = malloc(output_size + 1);
-    if (!output) {
-        free_all(output, args, args_tmp);
-        return -1;
-    }
+    if (!output)
+        return free_all(output, args, args_tmp);
     output[0] = '\0';
     fill_buffer(output, format, args);
     (void)write(1, output, output_size);
