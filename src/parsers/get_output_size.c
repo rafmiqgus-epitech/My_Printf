@@ -7,6 +7,7 @@
 
 #include "../../include/my_printf.h"
 #include "../../include/my.h"
+#include <stddef.h>
 
 size_t get_output_size(const char *format, va_list args)
 {
@@ -23,10 +24,9 @@ size_t get_output_size(const char *format, va_list args)
             size++;
             continue;
         } 
-        format_tmp = my_strdup(&format[i]);
-        spec = spec_parser(&format_tmp[i]);
-        spec_sizes.content_size = get_content_size(spec, args);
-        spec_sizes.spec_size = get_spec_size(spec);
+    spec = spec_parser(&format[i], args);
+    spec_sizes.content_size = get_content(spec, args);
+    spec_sizes.spec_size = get_spec_size(&spec);
         size += spec_sizes.content_size;
         i += spec_sizes.spec_size;
     }
