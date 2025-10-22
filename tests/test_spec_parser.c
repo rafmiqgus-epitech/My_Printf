@@ -27,25 +27,6 @@ static spec_t parse_spec_with_args(const char *format, ...)
     return spec;
 }
 
-// Helper wrapper for tests without variable width
-static spec_t parse_spec_no_args(const char *format)
-{
-    va_list dummy;
-
-    return spec_parser(format, dummy);
-}
-
-static spec_t parse_spec_with_args(const char *format, ...)
-{
-    va_list args;
-    spec_t spec;
-
-    va_start(args, format);
-    spec = spec_parser(format, args);
-    va_end(args);
-    return spec;
-}
-
 Test(spec_parser, test_simple_specifier_d)
 {
     spec_t spec = parse_spec_no_args("d");
