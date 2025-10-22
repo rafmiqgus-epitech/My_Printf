@@ -29,6 +29,8 @@ char *my_itoa(int nb)
         return "0";
     len = get_int_length(nb_tmp);
     str = malloc(sizeof(char) * (len + neg + 1));
+    if (!str)
+        return NULL;
     str[len + neg] = '\0';
     while (nb_tmp != 0) {
         len--;
