@@ -65,7 +65,9 @@ SRCS = $(SRC_DIR)/concat_params.c \
 	$(SRC_DIR)/my_strstr.c \
 	$(SRC_DIR)/my_strupcase.c \
 	$(SRC_DIR)/my_swap.c \
-	$(SRC_DIR)/print_error.c
+	$(SRC_DIR)/print_error.c \
+	$(SRC_DIR)/my_int_to_base.c \
+	$(SRC_DIR)/my_ftoa.c
 
 OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SRCS))
 HEADERS = $(wildcard $(HEADERS_DIR)/*.h)

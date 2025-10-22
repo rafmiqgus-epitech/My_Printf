@@ -28,7 +28,8 @@ static void fill_result(char *result, unsigned long long nbr, char const *base,
 
     result[i + 1] = '\0';
     while (nbr >= (unsigned long long)base_len) {
-        result[i--] = base[nbr % base_len];
+        result[i] = base[nbr % base_len];
+        i--;
         nbr /= base_len;
     }
     result[i] = base[nbr % base_len];
@@ -45,4 +46,3 @@ char *my_int_to_base(unsigned long long nbr, char const *base)
     fill_result(result, nbr, base, base_len);
     return result;
 }
-

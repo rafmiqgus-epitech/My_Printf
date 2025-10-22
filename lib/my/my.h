@@ -80,5 +80,7 @@ void *my_realloc(char *ptr, size_t new_size);
 char *my_itoa(int nb);
 int mini_printf(const char *format, ...);
 size_t my_intlen(int nb);
+char *my_int_to_base(unsigned long long nbr, char const *base);
+char *my_ftoa(float nb, int precision);
 
 #endif
