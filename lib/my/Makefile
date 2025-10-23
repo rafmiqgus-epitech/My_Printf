@@ -70,7 +70,10 @@ SRCS = $(SRC_DIR)/concat_params.c \
 	$(SRC_DIR)/my_ftoa.c
 
 OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SRCS))
-HEADERS = $(wildcard $(HEADERS_DIR)/*.h)
+
+HEADERS = $(SRC_DIR)/my.h \
+	$(SRC_DIR)/my_macro_abs.h \
+	$(SRC_DIR)/result_patter_design.h
 
 all: $(NAME) $(HEADERS:%=$(INCLUDE_DIR)/%)
 
