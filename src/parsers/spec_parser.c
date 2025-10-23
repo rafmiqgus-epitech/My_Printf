@@ -9,7 +9,7 @@
 
 spec_t spec_parser(const char *format, va_list args)
 {
-    spec_t spec = {{false, false, false, false, false}, 0, 0, {'\0'}, '\0'};
+    spec_t spec = {{false, false, false, false, false}, 0, 6, {'\0'}, '\0'};
 
     format = get_flags(format, &spec);
     format = get_width(format, &spec, args);
