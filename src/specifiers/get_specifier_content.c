@@ -23,11 +23,11 @@ static char *pointer_handler(void *ptr)
     return ptr_str;
 }
 
-char *get_specifier_content(spec_t spec, va_list args, size_t size)
+char *get_specifier_content(spec_t *spec, va_list args, size_t size)
 {
     char *str_ptr;
 
-    switch (spec.specifier) {
+    switch (spec->specifier) {
         case '%':
             return "%";
         case 's':

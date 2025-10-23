@@ -8,6 +8,8 @@
 #ifndef MY_H_
     #define MY_H_
     #include <stddef.h>
+    #include <stdarg.h>
+    #include <stdbool.h>
 
 struct info_param
 {
@@ -81,6 +83,9 @@ char *my_itoa(int nb);
 int mini_printf(const char *format, ...);
 size_t my_intlen(int nb);
 char *my_int_to_base(unsigned long long nbr, char const *base);
-char *my_ftoa(float nb, int precision);
+char *my_ftoa(double nb, int precision);
+char *my_dtoa_scientific(double nb, int precision, int uppercase);
+char *my_dtoa_hex(double nb, int precision, int uppercase);
+bool is_in_char(char c, const char *set);
 
 #endif
