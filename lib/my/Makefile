@@ -73,7 +73,7 @@ OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SRCS))
 
 HEADERS = $(SRC_DIR)/my.h \
 	$(SRC_DIR)/my_macro_abs.h \
-	$(SRC_DIR)/result_patter_design.h
+	$(SRC_DIR)/result_pattern_design.h
 
 all: $(NAME) $(HEADERS:%=$(INCLUDE_DIR)/%)
 
