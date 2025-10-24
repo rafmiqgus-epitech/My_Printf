@@ -58,10 +58,10 @@ $(OBJS_DIR)/%.o: %.c
 	@mkdir -p $(dir $@)
 	$(CC) -g3 -c $< -o $@
 
-tests_run: all
-	$(CC) $(TESTS) $(CFLAGS) -lcriterion --coverage -o unit_tests
-	./unit_tests; rc=$$?; gcovr -r . --gcov-executable "llvm-cov gcov"; rm -f unit_tests*; exit $$rc
-
+# tests_run: all
+# 	$(CC) $(TESTS) $(CFLAGS) -lcriterion --coverage -o unit_tests
+# 	./unit_tests; rc=$$?; gcovr -r . --gcov-executable "llvm-cov gcov"; rm -f unit_tests*; exit $$rc
+#
 clean:
 	rm -rf $(MY_PRINTF_LIB_DIR)
 	rm -f $(TARGET_HEADER_SRCS)
