@@ -6,7 +6,7 @@
 */
 
 #include "../my_printf.h"
-#include "../result_pattern_design.h"
+#include "../../result_pattern_design.h"
 #include "../../my.h"
 #include <stdarg.h>
 
@@ -27,13 +27,9 @@ static resultString_t pointer_handler(void *ptr)
 
 resultString_t default_case_handler(spec_t *spec, va_list args, size_t size)
 {
-    resultString_t content = length_handler(spec, args, size);
+    char *content = length_handler(spec, args, size);
 
-    if (content.ok == false) {
-        return ErrString("Something went wrong while handling pointer specifier");
-    } else {
-        return content;
-    }
+    return OkString(content);
 }
 
 resultString_t get_specifier_content(spec_t *spec, va_list args, size_t size)

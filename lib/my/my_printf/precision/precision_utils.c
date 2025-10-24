@@ -6,7 +6,7 @@
 */
 
 #include "../my_printf.h"
-#include "../result_pattern_design.h"
+#include "../../result_pattern_design.h"
 #include "../../my.h"
 
 static resultString_t apply_string_precision(char *content, spec_t *spec)
