@@ -6,6 +6,7 @@
 */
 
 #include "../my_printf.h"
+#include "../../result_pattern_design.h"
 #include <stdarg.h>
 
 resultString_t get_spec_content(spec_t *spec, va_list args, size_t size)

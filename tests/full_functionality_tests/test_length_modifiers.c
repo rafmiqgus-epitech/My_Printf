@@ -17,7 +17,7 @@ void redirect_all_std(void)
     cr_redirect_stderr();
 }
 
-// Tests for 'hh' (char)
+
 Test(length_modifiers, test_hh_signed, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -62,7 +62,7 @@ Test(length_modifiers, test_hh_hex, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for 'h' (short)
+
 Test(length_modifiers, test_h_signed, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -118,7 +118,7 @@ Test(length_modifiers, test_h_octal, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for 'l' (long)
+
 Test(length_modifiers, test_l_signed, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -174,7 +174,7 @@ Test(length_modifiers, test_l_octal, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for 'll' (long long)
+
 Test(length_modifiers, test_ll_signed, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -219,7 +219,7 @@ Test(length_modifiers, test_ll_hex, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for 'z' (size_t)
+
 Test(length_modifiers, test_z_size, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -242,7 +242,7 @@ Test(length_modifiers, test_z_hex, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for 't' (ptrdiff_t)
+
 Test(length_modifiers, test_t_signed, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -265,7 +265,7 @@ Test(length_modifiers, test_t_negative, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for 'j' (intmax_t)
+
 Test(length_modifiers, test_j_signed, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -299,7 +299,7 @@ Test(length_modifiers, test_j_negative, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests combining length modifiers with flags
+
 Test(length_modifiers, test_l_with_width, .init = redirect_all_std)
 {
     int ret1, ret2;

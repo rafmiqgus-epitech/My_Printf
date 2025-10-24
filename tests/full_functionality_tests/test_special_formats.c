@@ -17,7 +17,7 @@ void redirect_all_std(void)
     cr_redirect_stderr();
 }
 
-// Tests for %n (number of characters written)
+
 Test(special_formats, test_percent_n_basic, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -58,7 +58,7 @@ Test(special_formats, test_percent_n_multiple, .init = redirect_all_std)
     cr_assert_eq(count2_b, 6, "Second count should be 6");
 }
 
-// Tests for %f (floating point)
+
 Test(special_formats, test_percent_f_basic, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -119,7 +119,7 @@ Test(special_formats, test_percent_f_plus_flag, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for %e (scientific notation lowercase)
+
 Test(special_formats, test_percent_e_basic, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -140,7 +140,7 @@ Test(special_formats, test_percent_e_precision, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for %E (scientific notation uppercase)
+
 Test(special_formats, test_percent_E_basic, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -151,7 +151,7 @@ Test(special_formats, test_percent_E_basic, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for %g (shortest representation)
+
 Test(special_formats, test_percent_g_basic, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -172,7 +172,7 @@ Test(special_formats, test_percent_g_large, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for %G (shortest representation uppercase)
+
 Test(special_formats, test_percent_G_basic, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -183,7 +183,7 @@ Test(special_formats, test_percent_G_basic, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for special float values
+
 Test(special_formats, test_infinity, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -217,7 +217,7 @@ Test(special_formats, test_nan, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for %a (hexadecimal float)
+
 Test(special_formats, test_percent_a_basic, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -238,7 +238,7 @@ Test(special_formats, test_percent_A_uppercase, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for long double with L modifier
+
 Test(special_formats, test_long_double, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -261,7 +261,7 @@ Test(special_formats, test_long_double_precision, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for hash flag with floats
+
 Test(special_formats, test_float_hash_flag, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -282,7 +282,7 @@ Test(special_formats, test_float_hash_g, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for very small and very large floats
+
 Test(special_formats, test_very_small_float, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -303,7 +303,7 @@ Test(special_formats, test_very_large_float, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for float zero padding
+
 Test(special_formats, test_float_zero_padding, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -324,7 +324,7 @@ Test(special_formats, test_float_left_justify, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for mixed formats including floats
+
 Test(special_formats, test_mixed_int_float, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -335,7 +335,7 @@ Test(special_formats, test_mixed_int_float, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for invalid format specifiers (should handle gracefully)
+
 Test(special_formats, test_unknown_specifier, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -343,10 +343,10 @@ Test(special_formats, test_unknown_specifier, .init = redirect_all_std)
     ret1 = my_printf("Test %z\n", 42);
     ret2 = printf("Test %z\n", 42);
     cr_assert_stdout_eq_str("");
-    // Behavior for unknown specifiers may vary
+    
 }
 
-// Tests for format string edge cases
+
 Test(special_formats, test_percent_at_end, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -354,7 +354,7 @@ Test(special_formats, test_percent_at_end, .init = redirect_all_std)
     ret1 = my_printf("test%");
     ret2 = printf("test%");
     cr_assert_stdout_eq_str("");
-    // Incomplete format at end
+    
 }
 
 Test(special_formats, test_empty_format_string, .init = redirect_all_std)

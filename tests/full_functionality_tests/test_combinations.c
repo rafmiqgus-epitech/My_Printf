@@ -16,7 +16,7 @@ void redirect_all_std(void)
     cr_redirect_stderr();
 }
 
-// Complex integer formatting combinations
+
 Test(combinations, test_width_precision_int, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -61,7 +61,7 @@ Test(combinations, test_zero_width_precision_int, .init = redirect_all_std)
 {
     int ret1, ret2;
 
-    // Precision overrides zero flag
+    
     ret1 = my_printf("%010.5d|\n", 42);
     ret2 = printf("%010.5d|\n", 42);
     cr_assert_stdout_eq_str("     00042|\n     00042|\n");
@@ -88,7 +88,7 @@ Test(combinations, test_minus_plus_width_int, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Complex hex formatting combinations
+
 Test(combinations, test_hash_width_hex, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -139,7 +139,7 @@ Test(combinations, test_hash_precision_hex_uppercase, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Complex octal formatting combinations
+
 Test(combinations, test_hash_width_octal, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -170,7 +170,7 @@ Test(combinations, test_hash_precision_octal, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Complex string formatting combinations
+
 Test(combinations, test_width_precision_string, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -191,7 +191,7 @@ Test(combinations, test_minus_width_precision_string, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Complex combinations with negative numbers
+
 Test(combinations, test_negative_plus_width_precision, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -222,7 +222,7 @@ Test(combinations, test_negative_space_width_precision, .init = redirect_all_std
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Combinations with asterisk width and precision
+
 Test(combinations, test_asterisk_width_and_precision_int, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -253,7 +253,7 @@ Test(combinations, test_asterisk_negative_width, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Combinations with length modifiers
+
 Test(combinations, test_long_with_all_flags, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -285,7 +285,7 @@ Test(combinations, test_short_with_flags, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Multiple format specifiers with different combinations
+
 Test(combinations, test_multiple_complex_formats, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -306,12 +306,12 @@ Test(combinations, test_complex_mixed_formats, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Edge cases with combinations
+
 Test(combinations, test_zero_with_minus_flag, .init = redirect_all_std)
 {
     int ret1, ret2;
 
-    // Minus flag overrides zero flag
+    
     ret1 = my_printf("%-010d|\n", 42);
     ret2 = printf("%-010d|\n", 42);
     cr_assert_stdout_eq_str("42        |\n42        |\n");
@@ -322,7 +322,7 @@ Test(combinations, test_plus_with_space_flag, .init = redirect_all_std)
 {
     int ret1, ret2;
 
-    // Plus flag overrides space flag
+    
     ret1 = my_printf("% +d\n", 42);
     ret2 = printf("% +d\n", 42);
     cr_assert_stdout_eq_str("+42\n+42\n");
@@ -336,10 +336,10 @@ Test(combinations, test_all_flags_together, .init = redirect_all_std)
     ret1 = my_printf("%#-+10.5d|\n", 42);
     ret2 = printf("%#-+10.5d|\n", 42);
     cr_assert_stdout_eq_str("");
-    // Testing that all flags can be parsed together
+    
 }
 
-// Extreme combinations
+
 Test(combinations, test_many_conversions_in_row, .init = redirect_all_std)
 {
     int ret1, ret2;

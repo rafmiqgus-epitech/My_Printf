@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <unistd.h>
 #include "my_printf.h"
+#include "../result_pattern_design.h"
 
 static int free_all(char *output, va_list args, va_list args_tmp)
 {

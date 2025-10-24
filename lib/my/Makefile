@@ -67,7 +67,31 @@ SRCS = $(SRC_DIR)/concat_params.c \
 	$(SRC_DIR)/my_swap.c \
 	$(SRC_DIR)/print_error.c \
 	$(SRC_DIR)/my_int_to_base.c \
-	$(SRC_DIR)/my_ftoa.c
+	$(SRC_DIR)/my_ftoa.c \
+	$(SRC_DIR)/my_printf/my_printf.c \
+	$(SRC_DIR)/my_printf/length/length_handlers.c \
+	$(SRC_DIR)/my_printf/length/length_handlers.c \
+	$(SRC_DIR)/my_printf/length/default_length_handler.c \
+	$(SRC_DIR)/my_printf/length/hh_length_handler.c \
+	$(SRC_DIR)/my_printf/length/h_length_handler.c \
+	$(SRC_DIR)/my_printf/length/j_length_handler.c \
+	$(SRC_DIR)/my_printf/length/l_length_handler.c \
+	$(SRC_DIR)/my_printf/length/ll_length_handler.c \
+	$(SRC_DIR)/my_printf/length/l_maj_length_handler.c \
+	$(SRC_DIR)/my_printf/length/z_length_handler.c \
+	$(SRC_DIR)/my_printf/parsers/fill_buffer.c \
+	$(SRC_DIR)/my_printf/parsers/flags_parser.c \
+	$(SRC_DIR)/my_printf/parsers/get_output_size.c \
+	$(SRC_DIR)/my_printf/parsers/get_spec_content.c \
+	$(SRC_DIR)/my_printf/parsers/get_spec_size.c \
+	$(SRC_DIR)/my_printf/parsers/length_parser.c \
+	$(SRC_DIR)/my_printf/parsers/precision_parser.c \
+	$(SRC_DIR)/my_printf/parsers/specifier_parser.c \
+	$(SRC_DIR)/my_printf/parsers/spec_parser.c \
+	$(SRC_DIR)/my_printf/parsers/stubs_for_tests.c \
+	$(SRC_DIR)/my_printf/parsers/width_parser.c \
+	$(SRC_DIR)/my_printf/precision/precision_utils.c \
+	$(SRC_DIR)/my_printf/specifiers/get_specifier_content.c
 
 OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SRCS))
 
@@ -82,7 +106,7 @@ $(NAME): $(OBJS)
 	cp $(NAME) $(LIB_OUT_DIR)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
-	@mkdir -p $(OBJ_DIR)
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(INCLUDE_DIR)/%: %

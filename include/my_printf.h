@@ -13,6 +13,7 @@
     #include <stdlib.h>
     #include <stdio.h>
     #include <stdbool.h>
+    #include "../result_pattern_design.h"
 
 typedef struct flags {
     bool hash;
@@ -36,7 +37,7 @@ struct spec_metrics {
 };
 
 int my_printf(const char *format, ...);
-size_t get_output_size(const char *format, va_list args);
+resultSize_t get_output_size(const char *format, va_list args);
 spec_t spec_parser(const char *format, va_list args);
 void fill_buffer(char *output, const char *format, va_list args);
 size_t get_content_size(spec_t *spec, va_list args);
@@ -47,6 +48,20 @@ const char *get_precision(const char *format, spec_t *spec, va_list args);
 const char *get_length(const char *format, spec_t *spec);
 void get_specifier(const char *format, spec_t *spec);
 size_t get_spec_size(spec_t *spec);
-char *get_specifier_content(spec_t *spec, va_list args, size_t size);
+resultString_t get_specifier_content(spec_t *spec, va_list args, size_t size);
+resultString_t get_spec_content(spec_t *spec, va_list args, size_t size);
+resultString_t apply_precision(char *content, spec_t *spec);
+char *default_length_handler(spec_t *spec, va_list args, size_t size);
+char *safe_return(char *str);
+char *utoa_base(unsigned long long nb, const char *base);
+char *signed_to_str(long long nb);
+char *length_handler(spec_t *spec, va_list args, size_t size);
+char *h_length_handler(spec_t *spec, va_list args, size_t size);
+char *hh_length_handler(spec_t *spec, va_list args, size_t size);
+char *l_length_handler(spec_t *spec, va_list args, size_t size);
+char *ll_length_handler(spec_t *spec, va_list args, size_t size);
+char *l_maj_length_handler(spec_t *spec, va_list args, size_t size);
+char *z_length_handler(spec_t *spec, va_list args, size_t size);
+char *j_length_handler(spec_t *spec, va_list args, size_t size);
 
 #endif /* MY_PRINTF_H_ */

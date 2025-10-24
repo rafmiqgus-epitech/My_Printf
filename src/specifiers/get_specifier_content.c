@@ -6,6 +6,7 @@
 */
 
 #include "../my_printf.h"
+#include "../result_pattern_design.h"
 #include "../../my.h"
 #include <stdarg.h>
 

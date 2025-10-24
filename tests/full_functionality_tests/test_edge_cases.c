@@ -17,7 +17,7 @@ void redirect_all_std(void)
     cr_redirect_stderr();
 }
 
-// Tests for NULL strings
+
 Test(edge_cases, test_null_string, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -48,7 +48,7 @@ Test(edge_cases, test_null_string_with_precision, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for empty strings
+
 Test(edge_cases, test_empty_string, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -69,7 +69,7 @@ Test(edge_cases, test_empty_string_with_width, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for INT_MIN and INT_MAX
+
 Test(edge_cases, test_int_min, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -110,7 +110,7 @@ Test(edge_cases, test_int_max_with_precision, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for UINT_MAX
+
 Test(edge_cases, test_uint_max, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -141,7 +141,7 @@ Test(edge_cases, test_uint_max_octal, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for LONG_MIN and LONG_MAX
+
 Test(edge_cases, test_long_min, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -162,7 +162,7 @@ Test(edge_cases, test_long_max, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for LLONG_MIN and LLONG_MAX
+
 Test(edge_cases, test_llong_min, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -183,7 +183,7 @@ Test(edge_cases, test_llong_max, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for zero values
+
 Test(edge_cases, test_zero_int, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -244,7 +244,7 @@ Test(edge_cases, test_zero_with_hash_octal, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for special characters
+
 Test(edge_cases, test_null_char, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -275,7 +275,7 @@ Test(edge_cases, test_tab_char, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for negative values with unsigned conversions
+
 Test(edge_cases, test_negative_as_unsigned, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -306,7 +306,7 @@ Test(edge_cases, test_negative_as_octal, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for multiple format specifiers
+
 Test(edge_cases, test_multiple_same_format, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -327,7 +327,7 @@ Test(edge_cases, test_many_format_specifiers, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for no format specifiers
+
 Test(edge_cases, test_no_format_plain_text, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -358,7 +358,7 @@ Test(edge_cases, test_multiple_percents, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for pointer edge cases
+
 Test(edge_cases, test_null_pointer, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -368,7 +368,7 @@ Test(edge_cases, test_null_pointer, .init = redirect_all_std)
     cr_assert_stdout_eq_str("");
 }
 
-// Tests for very large widths and precisions
+
 Test(edge_cases, test_very_large_width, .init = redirect_all_std)
 {
     int ret1, ret2;
@@ -389,7 +389,7 @@ Test(edge_cases, test_very_large_precision, .init = redirect_all_std)
     cr_assert_eq(ret1, ret2, "Return values should match");
 }
 
-// Tests for strings with special characters
+
 Test(edge_cases, test_string_with_percent, .init = redirect_all_std)
 {
     int ret1, ret2;

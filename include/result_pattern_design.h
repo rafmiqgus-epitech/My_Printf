@@ -53,4 +53,4 @@ DEFINE_RESULT(Char, char, c)
 
 DEFINE_RESULT(String, char *, string)
 
-#endif // RETURN_PATTERN_DESIGN_H
+#endif

@@ -7,6 +7,7 @@
 
 #include "../../my.h"
 #include "../my_printf.h"
+#include "../../result_pattern_design.h"
 
 static resultSize_t spec_handler(const char *format, size_t *size,
     va_list args, size_t *i)
@@ -18,11 +19,11 @@ static resultSize_t spec_handler(const char *format, size_t *size,
 
     if (!spec.specifier)
         return OkSize(0);
-    spec_content = get_spec_content(spec, args, *size);
+    spec_content = get_spec_content(&spec, args, *size);
     if (spec_content.ok == false)
         return ErrSize("Something went wrong while getting spec content");
     spec_sizes.content_size = my_strlen(spec_content.data.string);
-    spec_sizes.spec_size = get_spec_size(spec);
+    spec_sizes.spec_size = get_spec_size(&spec);
     *i += spec_sizes.spec_size - 1;
     return OkSize(spec_sizes.spec_size);
 }

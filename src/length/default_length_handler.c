@@ -5,8 +5,8 @@
 ** handler for default length modifier
 */
 
-#include "../../include/my.h"
-#include "../../include/my_printf.h"
+#include "../../my.h"
+#include "../my_printf.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include <stdarg.h>
