@@ -74,5 +74,6 @@ clean:
 	rm -rf $(MY_PRINTF_LIB_DIR)
 	rm -f $(TARGET_HEADER_SRCS)
 	$(MAKE) -C $(LIB_DIR) clean
+	rm -f libmy.a
 
 re: clean all

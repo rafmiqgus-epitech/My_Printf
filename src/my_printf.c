@@ -34,7 +34,7 @@ int my_printf(const char *format, ...)
     if (!output)
         return free_all(output, args, args_tmp);
     output[0] = '\0';
-    fill_buffer(output, format, args);
+    fill_buffer(output, format, args, output_size.data.size);
     (void)write(1, output, output_size.data.size);
     free_all(output, args, args_tmp);
     return output_size.data.size;

@@ -39,7 +39,7 @@ struct spec_metrics {
 int my_printf(const char *format, ...);
 resultSize_t get_output_size(const char *format, va_list args);
 spec_t spec_parser(const char *format, va_list args);
-void fill_buffer(char *output, const char *format, va_list args);
+int fill_buffer(char *output, const char *format, va_list args, size_t output_size);
 size_t get_content_size(spec_t *spec, va_list args);
 char *length_handler(spec_t *spec, va_list args, size_t size);
 const char *get_flags(const char *format, spec_t *spec);
