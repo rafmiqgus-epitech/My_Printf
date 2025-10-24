@@ -5,8 +5,8 @@
 ** width parser function
 */
 
-#include "../../include/my_printf.h"
-#include "../../include/my_macro_abs.h"
+#include "../my_printf.h"
+#include "../../my_macro_abs.h"
 #include <stddef.h>
 #include <stdbool.h>
 

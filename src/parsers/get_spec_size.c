@@ -5,8 +5,8 @@
 ** compute the size (number of characters) of a parsed specifier
 */
 
-#include "../../include/my_printf.h"
-#include "../../include/my.h"
+#include "../my_printf.h"
+#include "../../my.h"
 #include <stddef.h>
 
 size_t get_spec_size(spec_t *spec)

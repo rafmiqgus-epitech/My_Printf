@@ -5,7 +5,7 @@
 ** specifier parser function
 */
 
-#include "../../include/my_printf.h"
+#include "../my_printf.h"
 #include <stddef.h>
 
 static bool is_specifier(char c)

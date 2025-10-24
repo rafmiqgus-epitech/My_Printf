@@ -5,7 +5,7 @@
 ** spec parser function
 */
 
-#include "../../include/my_printf.h"
+#include "../my_printf.h"
 
 spec_t spec_parser(const char *format, va_list args)
 {

@@ -5,7 +5,7 @@
 ** precision parser function
 */
 
-#include "../../include/my_printf.h"
+#include "../my_printf.h"
 #include <stddef.h>
 
 const char *get_precision(const char *format, spec_t *spec, va_list args)
@@ -18,7 +18,7 @@ const char *get_precision(const char *format, spec_t *spec, va_list args)
     if (format[1] == '*') {
         precision = va_arg(args, int);
         if (precision < 0) {
-            spec->precision = -1;
+            spec->precision = 0;
         } else {
             spec->precision = precision;
         }
