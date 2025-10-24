@@ -1,0 +1,34 @@
+/*
+** EPITECH PROJECT, 2025
+** z_length_handler.c
+** File description:
+** handler for z length modifier
+*/
+
+#include "length_handlers.h"
+
+char *z_length_handler(spec_t *spec, va_list args, size_t size)
+{
+    char *str;
+
+    switch (spec->specifier) {
+        case 'd':
+        case 'i':
+            str = signed_to_str((ssize_t)va_arg(args, size_t));
+            return safe_return(str);
+        case 'o':
+            str = utoa_base(va_arg(args, size_t), "01234567");
+            return safe_return(str);
+        case 'u':
+            str = utoa_base(va_arg(args, size_t), "0123456789");
+            return safe_return(str);
+        case 'x':
+            str = utoa_base(va_arg(args, size_t), "0123456789abcdef");
+            return safe_return(str);
+        case 'X':
+            str = utoa_base(va_arg(args, size_t), "0123456789ABCDEF");
+            return safe_return(str);
+        default:
+            return default_length_handler(spec, args, size);
+    }
+}
