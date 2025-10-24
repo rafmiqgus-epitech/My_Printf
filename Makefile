@@ -42,6 +42,7 @@ TARGET_HEADER_SRCS := $(HEADER_SRCS:$(HEADER_DIR)/%=$(MY_PRINTF_LIB_DIR)/%)
 
 all: $(TARGET_MY_PRINTF_SRCS) $(TARGET_HEADER_SRCS)
 	$(MAKE) -C $(LIB_DIR)
+	@cp $(LIB_DIR)/libmy.a .
 
 # Copy sources to MY_PRINTF_LIB_DIR if they changed
 $(MY_PRINTF_LIB_DIR)/%.c: $(SRCS_DIR)/%.c
@@ -58,7 +59,7 @@ $(OBJS_DIR)/%.o: %.c
 	$(CC) -g3 -c $< -o $@
 
 tests_run: all
-	$(CC) $(TESTS) $(FLAGS) -lcriterion --coverage -o unit_tests
+	$(CC) $(TESTS) $(CFLAGS) -lcriterion --coverage -o unit_tests
 	./unit_tests; rc=$$?; gcovr -r . --gcov-executable "llvm-cov gcov"; rm -f unit_tests*; exit $$rc
 
 clean:

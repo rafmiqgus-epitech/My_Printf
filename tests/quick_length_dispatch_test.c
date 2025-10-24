@@ -18,7 +18,7 @@ static spec_t create_spec(const char *length, char specifier)
     spec_t spec = {0};
     strcpy(spec.length, length);
     spec.specifier = specifier;
-    spec.precision = 6; // Default precision for floats
+    spec.precision = 6; 
     return spec;
 }
 
@@ -31,7 +31,7 @@ static char *test_length_handler(spec_t spec, ...)
     return result;
 }
 
-// Default length tests (no length modifier)
+
 
 Test(default_length, d_specifier)
 {
@@ -174,7 +174,7 @@ Test(default_length, A_specifier)
     cr_assert_str_eq(test_length_handler(spec, 123.456), "0X1.EDD2F2P+6");
 }
 
-// hh length tests
+
 
 Test(hh_length, d_specifier)
 {
@@ -233,7 +233,7 @@ Test(hh_length, X_specifier)
     cr_assert_str_eq(test_length_handler(spec, (unsigned char)255), "FF");
 }
 
-// h length tests
+
 
 Test(h_length, d_specifier)
 {
@@ -292,7 +292,7 @@ Test(h_length, X_specifier)
     cr_assert_str_eq(test_length_handler(spec, (unsigned short)255), "FF");
 }
 
-// l length tests
+
 
 Test(l_length, d_specifier)
 {
@@ -425,7 +425,7 @@ Test(l_length, A_specifier)
     cr_assert_str_eq(test_length_handler(spec, (double)123.456), "0X1.EDD2F2P+6");
 }
 
-// ll length tests
+
 
 Test(ll_length, d_specifier)
 {
@@ -484,7 +484,7 @@ Test(ll_length, X_specifier)
     cr_assert_str_eq(test_length_handler(spec, (unsigned long long)255), "FF");
 }
 
-// j length tests
+
 
 Test(j_length, d_specifier)
 {
@@ -543,7 +543,7 @@ Test(j_length, X_specifier)
     cr_assert_str_eq(test_length_handler(spec, (uintmax_t)255), "FF");
 }
 
-// z length tests
+
 
 Test(z_length, d_specifier)
 {
@@ -600,7 +600,6 @@ Test(z_length, X_specifier)
     cr_assert_str_eq(test_length_handler(spec, (size_t)255), "FF");
 }
 
-// L length tests
 
 Test(L_length, f_specifier)
 {

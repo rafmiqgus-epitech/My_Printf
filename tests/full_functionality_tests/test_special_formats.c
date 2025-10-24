@@ -9,8 +9,7 @@
 #include <criterion/redirect.h>
 #include <math.h>
 #include <float.h>
-
-int my_printf(const char *format, ...);
+#include "../../include/my_printf.h"
 
 void redirect_all_std(void)
 {

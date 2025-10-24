@@ -9,8 +9,7 @@
 #include <criterion/redirect.h>
 #include <limits.h>
 #include <stdint.h>
-
-int my_printf(const char *format, ...);
+#include "../../include/my_printf.h"
 
 void redirect_all_std(void)
 {
