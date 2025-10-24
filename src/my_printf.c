@@ -7,7 +7,7 @@
 
 #include <stddef.h>
 #include <unistd.h>
-#include "../include/my_printf.h"
+#include "my_printf.h"
 
 static int free_all(char *output, va_list args, va_list args_tmp)
 {
@@ -22,19 +22,19 @@ int my_printf(const char *format, ...)
     va_list args;
     va_list args_tmp;
     char *output;
-    size_t output_size;
+    resultSize_t output_size;
 
     va_start(args, format);
     va_start(args_tmp, format);
     output_size = get_output_size(format, args_tmp);
-    if (output_size == 0)
+    if (output_size.ok == false)
         return free_all(NULL, args, args_tmp);
-    output = malloc(output_size + 1);
+    output = malloc(output_size.data.size + 1);
     if (!output)
         return free_all(output, args, args_tmp);
     output[0] = '\0';
     fill_buffer(output, format, args);
-    (void)write(1, output, output_size);
+    (void)write(1, output, output_size.data.size);
     free_all(output, args, args_tmp);
-    return output_size;
+    return output_size.data.size;
 }
